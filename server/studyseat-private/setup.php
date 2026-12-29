@@ -15,7 +15,7 @@ try {
         if ($tables === []) {
             $version = first('SELECT VERSION() AS v')['v'];
             if (stripos($version,'MariaDB')!==false || version_compare($version,'8.0.16','<')) {
-                throw new RuntimeException('Select MySQL 8.0.16 or newer in Filess.');
+                throw new RuntimeException('Select MySQL 8.0.16 or newer.');
             }
             // The included SQL contains simple statements ending in semicolons.
             $sql = file_get_contents(__DIR__.'/StudySeat.sql');
@@ -35,7 +35,7 @@ try {
         }
         echo "Ready. All 12 StudySeat tables are present.\n";
         if (!extension_loaded('gd')) echo "Enable GD for the CAPTCHA.\n";
-        if (empty($config['from']) || empty($config['app_password'])) {
+        if (empty($config['from']) || (empty($config['app_password']) && empty($config['brevo_key']))) {
             echo "Next, add the email settings before registering.\n";
         }
     } elseif ($mode === 'admin') {
