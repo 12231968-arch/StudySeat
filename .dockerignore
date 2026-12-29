@@ -1,0 +1,15 @@
+*
+!server/
+!server/www/
+!server/www/studyseat/
+!server/www/studyseat/index.php
+!server/studyseat-private/
+!server/studyseat-private/*.php
+!server/studyseat-private/StudySeat.sql
+!server/railway/
+!server/railway/*.php
+!server/railway/start.sh
+**/config.php
+**/*.pem
+**/*.key
+**/.env*

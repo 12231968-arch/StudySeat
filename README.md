@@ -1,4 +1,23 @@
-# StudySeat • online setup for Android
+# StudySeat for Android
+
+The Flutter app calls a PHP API backed by online MySQL. Only the web service needs a public HTTPS address. The SQL submission is [StudySeat.sql](server/studyseat-private/StudySeat.sql).
+
+## Railway deployment
+
+1. In a Railway project, add a private MySQL 8.0.16 or newer service named `MySQL`. Keep its data volume attached. Use a new empty database for StudySeat.
+2. Add the PHP service from this repository's `main` branch. Keep the repository root as the build directory. The included Dockerfile runs PHP 8.4 and Apache.
+3. In the **PHP service** variables set `DATABASE_URL` to `${{MySQL.MYSQL_URL}}`. Use the private reference. Keep database credentials out of GitHub and the phone.
+4. Deploy. The startup script imports the SQL only when the database has no tables and checks all 12 tables. Look for `Ready. All 12 StudySeat tables are present.` in the logs.
+5. In **Settings → Networking**, generate a domain for the PHP service. Open the HTTPS domain followed by `/studyseat/index.php`. The default request checks the subjects table. Expect `{"app":"StudySeat","status":"online"}`. Append `?action=captcha` to check the subject list and the picture code. Use the URL without the query in Classroom and in the app.
+6. For the Android run instructions, see [step 7](#7-run-the-app-on-your-phone). The app accepts the API address at startup.
+
+### Email and reminder setup on Railway
+
+Email delivery is separate from the database check. The image uses [Brevo's HTTPS API](https://developers.brevo.com/reference/send-transac-email) because Railway Free blocks SMTP. Set `MAIL_FROM` to a verified sender and `BREVO_API_KEY` to its secret key in the PHP service variables before registering. Only the email provider receives the destination and message when the app sends an email.
+
+Run `php /var/www/studyseat-private/setup.php admin YOUR-VERIFIED-EMAIL` from the service shell to promote a verified student account without bookings. Run `php /var/www/studyseat-private/reminders.php` from a scheduler with the same private configuration for reminder emails and expiry cleanup. The free Railway deployment alone does not schedule these jobs. Free services can sleep when idle and stop if the monthly usage allowance runs out.
+
+## Alternative hosting with alwaysdata and Filess
 
 This edition uses alwaysdata for the PHP website and scheduled tasks, Filess Shared Free for MySQL, and a dedicated Gmail account for verification and reminder messages. No local database or web server is needed. Keep FitLoad separate. The providers control account checks and activation.
 
