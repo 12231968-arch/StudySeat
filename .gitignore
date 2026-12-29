@@ -1,0 +1,12 @@
+# Only commit the template. Keep the host settings and private keys out of Git.
+config.php
+.env
+.env.*
+*.key
+*.pem
+*.jks
+*.keystore
+*.zip
+.DS_Store
+.vscode/
+.idea/
